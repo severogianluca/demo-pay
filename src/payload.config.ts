@@ -14,6 +14,10 @@ import { Header } from './Header/config'
 import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
+import { payloadSidebar } from 'payload-sidebar-plugin'
+import { BarChart3, BookOpen, Github } from 'lucide-react'
+import { GrapesProjects } from './collections/GrapesProjects'
+
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -27,6 +31,9 @@ export default buildConfig({
       // The `BeforeDashboard` component renders the 'welcome' block that you see after logging into your admin panel.
       // Feel free to delete this at any time. Simply remove the line below.
       beforeDashboard: ['@/components/BeforeDashboard'],
+      views: {
+
+      },
     },
     importMap: {
       baseDir: path.resolve(dirname),
@@ -62,10 +69,89 @@ export default buildConfig({
       url: process.env.DATABASE_URL || '',
     },
   }),
-  collections: [Pages, Posts, Media, Categories, Users],
+  collections: [Pages, Posts, Media, Categories, Users, GrapesProjects],
   cors: [getServerSideURL()].filter(Boolean),
   globals: [Header, Footer],
-  plugins,
+  plugins: [
+    payloadSidebar({
+      // Sort order for navigation groups
+      groupOrder: {
+        Content: 1,
+        Users: 2,
+        Settings: 3,
+      },
+
+      // Custom navigation links
+      customLinks: [
+        {
+          label: 'Edit Andromeda Home (Grapes)',
+          href: '/admin/grapes?key=andromeda&page=home-extra',
+          group: 'Tools', icon: BookOpen
+        },
+
+        {
+          label: 'Grapes Andromeda',
+          href: '/admin/grapes?key=andromeda',
+          group: 'Tools', icon: BookOpen
+        },
+
+
+        {
+          label: 'Analytics',
+          href: '/admin/analytics',
+          group: 'Tools',
+          icon: BarChart3,
+        },
+        {
+          label: 'GrapeJS',
+          href: '/admin/grapes',
+          group: 'Tools',
+          icon: BookOpen,
+        },
+
+        {
+          label: 'Documentation',
+          href: 'https://docs.example.com',
+          group: 'Resources',
+          external: true,
+          icon: BookOpen,
+        },
+        {
+          label: 'Editor',
+          href: '/admin/editor',
+          group: 'Content',
+          icon: BookOpen,
+        },
+        {
+          label: 'Andromeda Home',
+          href: '/theme-andromeda',
+          group: 'Content',
+          icon: BookOpen,
+        },
+      ],
+
+      // Custom navigation groups
+      customGroups: [
+        { label: 'Tools', order: 5 },
+        { label: 'Resources', order: 99, defaultOpen: false },
+      ],
+
+      // Enable pin functionality (default: true)
+      enablePinning: true,
+
+      // Storage for pinned items
+      pinnedStorage: 'preferences', // or 'localStorage'
+
+      // CSS class prefix (default: 'nav')
+      classPrefix: 'nav',
+
+      // Custom CSS variables for badge colors
+      cssVariables: {
+        '--badge-red-bg': '#ef4444',
+        '--badge-blue-bg': '#3b82f6',
+      },
+    }),
+  ],
   secret: process.env.PAYLOAD_SECRET,
   sharp,
   typescript: {

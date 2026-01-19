@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  @import "base";
+}
+
+@layer components {
+  @import "components";
+  @import "navigation";
+  @import "buttons";
+}
+
+@layer utilities {
+  @import "utilities";
+}
+
+/* Swiper styles */
+@layer swiper {
+  @import "swiper/css";
+  @import "swiper/css/pagination";
+  @import "./swiper.scss";
+}

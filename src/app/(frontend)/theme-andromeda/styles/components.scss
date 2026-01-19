@@ -1,0 +1,294 @@
+// section style
+.section {
+  @apply py-16;
+}
+
+// container
+.container {
+  @apply mx-auto px-3;
+  max-width: 1380px;
+
+  &-xl {
+    @apply mx-auto px-3;
+    max-width: 1440px;
+  }
+}
+
+// form style
+.form-inputs * {
+  @apply mb-5 leading-10;
+}
+
+// social icon style
+.social-icons {
+  @apply space-x-4;
+
+  li {
+    @apply inline-block;
+
+    a {
+      @apply block h-11 w-11 rounded-full border text-center transition-all duration-300 hover:border-primary hover:text-primary;
+
+      svg {
+        @apply m-auto h-11;
+      }
+    }
+  }
+}
+
+// notice
+.notice {
+  .notice-body {
+    p {
+      @apply my-0;
+      color: #666666;
+    }
+  }
+
+  &.note {
+    .notice-head {
+      background-color: #6ab0de;
+    }
+    .notice-body {
+      background-color: rgb(227, 244, 255);
+    }
+  }
+
+  &.tip {
+    .notice-head {
+      background-color: #78c578;
+    }
+    .notice-body {
+      background-color: #e2ffe2;
+    }
+  }
+
+  &.info {
+    .notice-head {
+      background-color: #f0b37e;
+    }
+    .notice-body {
+      background-color: #ffedde;
+    }
+  }
+
+  &.warning {
+    .notice-head {
+      background-color: #e06f6c;
+    }
+    .notice-body {
+      background-color: #ffdad8;
+    }
+  }
+}
+
+.active-tab {
+  @apply bg-theme-light;
+}
+
+// form style
+.form-input,
+.form-textarea {
+  @apply rounded border border-transparent border-l-primary bg-theme-light py-4 focus:border focus:border-primary focus:ring-transparent;
+}
+
+// content style
+.content {
+  @apply text-base;
+  @apply prose max-w-none;
+
+  /* queste due righe erano con valori arbitrari in @apply -> le facciamo in CSS */
+  /* (se vuoi i valori esatti, li possiamo rifinire dopo, intanto compila) */
+  & :where(h1, h2, h3, h4, h5, h6) {
+    margin-top: 0.5em;
+    margin-bottom: 0.9em;
+  }
+
+  @apply prose-headings:font-semibold prose-headings:text-dark;
+  @apply prose-h1:text-h1-sm md:prose-h1:text-h1;
+  @apply prose-h2:text-h2-sm md:prose-h2:text-h2;
+  @apply prose-h3:text-h3-sm md:prose-h3:text-h3;
+  @apply prose-hr:border-border;
+  @apply prose-p:text-base;
+  @apply prose-blockquote:px-4 prose-blockquote:py-1 prose-blockquote:text-dark;
+  @apply prose-code:px-1 prose-code:text-primary;
+  @apply prose-pre:rounded-xl;
+  @apply prose-strong:text-dark;
+  @apply prose-a:text-primary prose-a:no-underline hover:prose-a:underline;
+  @apply prose-li:text-text;
+  @apply prose-table:overflow-hidden prose-table:border prose-table:border-border;
+  @apply prose-thead:border-border prose-thead:bg-theme-light prose-th:px-4 prose-th:py-4 prose-th:text-dark;
+  @apply prose-tr:border-border;
+  @apply prose-td:px-3 prose-td:py-4;
+  @apply prose-img:rounded-xl;
+
+  blockquote > p {
+    @apply my-4 text-xl;
+  }
+}
+
+.bg-theme {
+  @apply relative h-full rounded-2xl bg-contain;
+  z-index: -1;
+  background-position: 50% 50%;
+
+  &::before {
+    @apply absolute left-0 top-0 h-full w-full bg-contain bg-no-repeat transition-transform;
+    content: '';
+    z-index: -1;
+    transform: scale(0.3);
+    border-radius: 30px;
+    background-color: #fff7f3;
+    transition-duration: 1500ms;
+    transition-timing-function: cubic-bezier(.105, .84, .44, 1);
+  }
+
+  &::after {
+    @apply absolute h-full w-full bg-contain bg-no-repeat;
+    content: '';
+    z-index: -1;
+    background-position: 0 center;
+    background-image: url("data:image/svg+xml,%0A%3Csvg width='1401' height='613' viewBox='0 0 1401 613' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 580C35.1785 462.015 166.359 247.408 425.652 332.866C749.767 439.688 890.318 302.84 946.338 181.583C1002.36 60.3256 1149.41 -52.8479 1400 35.4968' stroke='%23FFE4D1' stroke-width='4' stroke-dasharray='10 10'/%3E%3Cpath d='M1398 0.999977C1364.87 125.95 1233.88 353.224 974.955 262.722C651.302 149.594 510.953 294.52 455.013 422.935C399.073 551.35 252.231 671.203 2.00002 577.644' stroke='%23FFE4D1' stroke-width='4' stroke-dasharray='10 10'/%3E%3C/svg%3E%0A");
+  }
+
+  &.bg-animate::before {
+    transform: scale(1);
+  }
+}
+
+.pagination {
+  .swiper-pagination-bullet {
+    height: 15px;
+    width: 15px;
+
+    &-active-main {
+      @apply bg-primary;
+    }
+  }
+}
+
+// banner
+.banner {
+  .bg-theme {
+    height: calc(50% + 160px);
+
+    &::before {
+      @apply bg-theme-light;
+      height: 95%;
+      transform: scale(1);
+      background-position: 0 50px;
+      background-image: url("data:image/svg+xml,%0A%3Csvg width='1397' height='502' viewBox='0 0 1397 502' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 501C35.0836 398.787 165.889 212.869 424.439 286.903C747.628 379.445 887.776 260.891 943.636 155.844C999.496 50.796 1146.13 -47.2484 1396 29.2863' stroke='%23FFE4D1' stroke-opacity='0.85' stroke-width='4' stroke-dasharray='10 10'/%3E%3C/svg%3E%0A");
+    }
+
+    &::after {
+      left: 0;
+      background-size: 50%;
+      background-position: 100% 0;
+      background-image: url("data:image/svg+xml,%3Csvg width=%22786%22 height=%22555%22 viewBox=%220 0 786 555%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cpath fill-rule=%22evenodd%22 clip-rule=%22evenodd%22 d=%22M99.5602 2.72272C101.174 1.7637 102.775.871085 104.359.046875l2.512 4.356315C105.391 5.1733 103.888 6.01147 102.364 6.9169L99.5602 2.72272zM81.6978 15.6237C84.5837 13.1781 87.4606 10.9142 90.3117 8.84038L93.5687 12.736C90.84 14.7209 88.0747 16.8962 85.2903 19.2558l-3.5925-3.6321z%22 fill=%22%23ffe4d1%22 fill-opacity=%22.8%22/%3E%3C/svg%3E");
+    }
+  }
+
+  &-single {
+    .banner-wrapper {
+      padding-top: 120px;
+      padding-bottom: 120px;
+    }
+
+    .bg-theme {
+      @apply h-full w-full;
+    }
+  }
+}
+
+// section-title
+.section-title {
+  @apply relative;
+
+  &::after {
+    @apply absolute -bottom-4 left-1/2 h-1 -translate-x-1/2 bg-primary;
+    content: "";
+    width: 70px;
+    border-radius: 30px;
+  }
+
+  &.bar-left::after {
+    @apply left-0 translate-x-0;
+  }
+}
+
+// feature-card
+.feature-card {
+  &-icon {
+    @apply relative overflow-hidden;
+
+    &::before {
+      @apply absolute left-0 top-0 h-0 w-full bg-theme-light transition-all duration-300;
+      content: "";
+      z-index: -1;
+    }
+  }
+
+  &:hover &-icon::before {
+    @apply bottom-0 top-auto h-full;
+  }
+}
+
+// testimonial
+.testimonial-slider {
+  @apply h-full bg-contain bg-no-repeat;
+  background-position: center top;
+  background-image: url("data:image/svg+xml,%3Csvg width=%22462%22 height=%22458%22 viewBox=%220 0 462 458%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cpath d=%22M36.9901 53.2939C8.66553 90.8729-.680565 197.569.0380893 247.72 3.02596 456.228 136.937 460.573 283.124 457.125 406.681 454.211 459.969 401.82 461.426 261.777 462.591 149.742 432.9 78.8779 413.134 60.3019 326.242-21.359 89.5954-16.4987 36.9901 53.2939z%22 fill=%22%23fe6019%22/%3E%3C/svg%3E");
+}
+
+// footer
+.footer-copy-write {
+  a {
+    @apply underline;
+
+    &:hover {
+      @apply text-primary;
+    }
+  }
+}
+
+// intro
+.intro-play-btn {
+  @apply transition-all duration-300;
+  box-shadow: 0 0 0 0 rgba(254, 96, 25, 0.6);
+  animation: shadowPulse 1.8s infinite;
+
+  &:hover {
+    @apply scale-105;
+  }
+
+  &::before {
+    @apply absolute left-0 top-0 h-full w-full rounded-full;
+    content: '';
+    box-shadow: 0 0 0 0 rgba(254, 96, 25, 0.8);
+    animation: shadowPulse2 1.8s infinite;
+  }
+}
+
+@keyframes shadowPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(254, 96, 25, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 25px rgba(254, 96, 25, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(254, 96, 25, 0);
+  }
+}
+
+@keyframes shadowPulse2 {
+  0% {
+    box-shadow: 0 0 0 0 rgba(254, 96, 25, 0.8);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(254, 96, 25, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(254, 96, 25, 0);
+  }
+}
